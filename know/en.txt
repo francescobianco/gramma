@@ -1,0 +1,77 @@
+#gramma v11
+# English: minimal sample knowledge.
+@lang en
+@root S
+@feat num  s p
+@feat pers 1 2 3
+@default N 3
+@ask q
+@implied subj PRON
+@refers she it he
+@say but but
+@say maybe maybe
+@say likely probably
+# The pronoun that stands for nobody, where a verb has no subject.
+@empty subj it
+@sound V a e i o u
+s a <V> = an
+# The longest start wins: these words do not begin with the sound of a vowel.
+s a university$ = a
+@break CONJ
+@say instead no longer:
+@not neg
+@wh  who what
+@say unknown I do not know
+@say ok      I see
+
+w the     DET   the    def
+w a       DET   a      indef,s
+w an      DET   a      indef,s
+
+w cat     N     cat    s
+w cats    N     cat    p
+w dog     N     dog    s
+w fish    N     fish
+w water   N     water  s
+w apple   N     apple  s
+w girl    N     girl   s
+
+w black   ADJ   black
+w red     ADJ   red
+w big     ADJ   big
+w small   ADJ   small
+
+w i       PRON  i      1,s
+w you     PRON  you    2
+w she     PRON  she    3,f,s
+w it      PRON  it     3,s
+w who     PRON  who
+
+w eats    V     eat    pres,3,s
+w eat     V     eat    pres
+w drinks  V     drink  pres,3,s
+w sees    V     see    pres,3,s
+w sleeps  V     sleep  pres,3,s
+w sleep   V     sleep  pres
+
+d V re- = V again
+
+w does    AUX   do     pres,3,s
+w do      AUX   do     pres
+w not     NEG   not
+w and     CONJ  and
+w ?       Q     ask
+
+w student N student s
+w rains V rain pres,3,s,(-subj)
+w university N university s
+w bites V bite pres,3,s
+w flees V flee pres,3,s
+w he PRON he 3,s
+
+r NP = det:DET? mod:ADJ* N!
+r NP = PRON!
+r NP = NP! CONJ and:NP =p
+r S  = subj:NP~num,pers AUX? neg:NEG? V!~num,pers obj:NP? q:Q?
+
+t The big dog and the cat do not eat fish => eat[pres](subj: dog[s](det: the[def], mod: big, and: cat[s](det: the[def])), neg: not, obj: fish)

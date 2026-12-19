@@ -1,0 +1,151 @@
+#gramma v11
+# Italiano: conoscenza minima di esempio.
+@lang it
+@root S
+
+# Dimensioni dei tratti: servono all'accordo.
+@feat gen  m f
+@feat num  s p
+@feat pers 1 2 3
+# Un nome che non dice la persona e di terza.
+@default N 3
+
+# Il dialogo: quale ruolo fa una domanda, quale una negazione, quali concetti
+# stanno per cio che si chiede, e con che parole rispondere.
+@ask q
+@not neg
+@wh  who what
+@say yes     sì
+@say no      no
+@say unknown non lo so
+@say ok      ho capito
+@say instead non più:
+@say but     ma
+@say maybe   forse
+@say likely  probabilmente
+# Concetti che rimandano a cio che e stato nominato.
+@refers she it he
+# Il soggetto si puo tacere: un pronome detto li segnala un cambio di soggetto.
+@drop subj
+# "B se A" insegna una conseguenza; "B perché A" anche, e sono due fatti.
+@if if
+@because because
+# "un animale", detto da tutte e due le parti, e uno qualunque.
+@any a
+# "il gatto è un animale" insegna che un concetto e un caso di un altro.
+@isa be subj pred
+# Se nessuno e nominato per un ruolo che la lingua vuole, lo dice un pronome.
+@implied subj PRON
+# Una frase troppo lunga si puo tagliare davanti a una congiunzione.
+@break CONJ
+
+# Un concetto e un caso di un altro (vale per tutte le lingue): cio che si sa
+# di "il gatto" risponde a una domanda su "un gatto".
+i the a
+
+# Paradigmi: desinenza:tratti (0 = nessuna desinenza).
+p o/i  = o:s i:p
+p a/e  = a:s e:p
+p adj4 = o:m,s a:f,s i:m,p e:f,p
+p are  = o:pres,1,s i:pres,2,s a:pres,3,s iamo:pres,1,p ate:pres,2,p ano:pres,3,p
+p iare = o:pres,1,s 0:pres,2,s a:pres,3,s amo:pres,1,p ate:pres,2,p ano:pres,3,p
+p ere  = o:pres,1,s i:pres,2,s e:pres,3,s iamo:pres,1,p ete:pres,2,p ono:pres,3,p
+p ire  = o:pres,1,s i:pres,2,s e:pres,3,s iamo:pres,1,p ite:pres,2,p ono:pres,3,p
+
+w il      DET   the    def,m,s
+w lo      DET   the    def,m,s
+w la      DET   the    def,f,s
+w l'      DET   the    def,s
+w i       DET   the    def,m,p
+w gli     DET   the    def,m,p
+w le      DET   the    def,f,p
+w un      DET   a      indef,m,s
+w una     DET   a      indef,f,s
+
+# Suoni: una parola cambia davanti a certi inizi (vale quando gramma parla).
+@sound V a e i o u
+@sound C p t c
+@sound Z z gn ps s<C>
+s il  <V> = l'
+s la  <V> = l'
+s una <V> = un'
+s il  <Z> = lo
+s un  <Z> = uno
+
+# Derivazione: parole che il lessico non elenca, fatte da una nota piu un affisso.
+d ADJ:f,s -mente = ADV ly
+d V       ri-    = V   again
+
+# Lemmi: radice, categoria, concetto, paradigma, tratti fissi.
+l gatt    N     cat    o/i  m
+l bambin  N     girl   a/e  f
+l mel     N     apple  a/e  f
+w cane    N     dog    m,s
+# un'altra parola per lo stesso concetto: si capisce, ma parlando costa
+w micio   N     cat    m,s  %1
+w animale N     animal m,s
+w studente N    student m,s
+w università N  university f,s
+w cani    N     dog    m,p
+w pesce   N     fish   m,s
+w pesci   N     fish   m,p
+w acqua   N     water  f,s
+
+l ner     ADJ   black  adj4
+l ross    ADJ   red    adj4
+l piccol  ADJ   small  adj4
+w grande  ADJ   big    s
+w grandi  ADJ   big    p
+
+w io      PRON  i      1,s
+w tu      PRON  you    2,s
+w lei     PRON  she    3,f,s
+w lui     PRON  he     3,m,s
+w noi     PRON  we     1,p
+w chi     PRON  who    3,s
+w cosa    WH    what
+w sig.    TITLE mr
+# "la" e anche pronome clitico oggetto: "il gatto la mangia"
+w la      CL    it     f,s
+w lo      CL    it     m,s
+
+l mangi   V     eat    iare
+l ved     V     see    ere
+l dorm    V     sleep  ire
+l mord    V     bite   ere
+l fugg    V     flee   ire
+# (-subj): questo verbo non ha mai un soggetto, nemmeno sottinteso.
+w piove   V     rain   pres,3,s,(-subj)
+w beve    V     drink  pres,3,s
+w è       COP   be     pres,3,s
+l viv     ADJ   alive  adj4
+w bevono  V     drink  pres,3,p
+
+w non     NEG   not
+w e       CONJ  and
+w ?       Q     ask
+
+# Le regole non hanno ordine. "~" = devono accordarsi, "=" = tratti del sintagma.
+r NP = det:DET? N! mod:ADJ* ~gen,num
+# l'aggettivo prima del nome si capisce, ma costa: parlando viene dopo
+r NP = det:DET? mod:ADJ+ N! mod:ADJ* ~gen,num %1
+r NP = PRON!
+r NP = NP! CONJ and:NP =p
+r NP = det:DET? title:TITLE N!
+w ma      CONJ  but
+w se      IF    if
+w perché  BEC   because
+
+r S  = subj:NP?~num,pers neg:NEG? obj:CL? V!~num,pers obj:NP? q:Q?
+r S  = obj:WH V!~num,pers subj:NP~num,pers q:Q?
+r S  = subj:NP~gen,num neg:NEG? COP ADJ!~gen,num q:Q?
+r S  = subj:NP~num,pers neg:NEG? COP!~num,pers pred:NP q:Q?
+
+r S  = S! IF if:S
+r S  = IF if:S S!
+r S  = S! BEC because:S
+
+t Il gatto nero mangia il pesce. => eat[pres,3,s](subj: cat[m,s](det: the[def,m,s], mod: black[m,s]), obj: fish[m,s](det: the[def,m,s]))
+t il gatto la mangia => eat[pres,3,s](subj: cat[m,s](det: the[def,m,s]), obj: it[f,s])
+t La bambina non beve l'acqua? => drink[pres,3,s](subj: girl[f,s](det: the[def,f,s]), neg: not, obj: water[f,s](det: the[def,s]), q: ask)
+t mangio una mela rossa => eat[pres,1,s](obj: apple[f,s](det: a[indef,f,s], mod: red[f,s]))

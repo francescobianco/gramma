@@ -1,0 +1,48 @@
+#gramma v11
+# 日本語: minimal sample knowledge. No spaces between words: @segment.
+@lang ja
+@root S
+@ask q
+@say yes     はい
+@say no      いいえ
+@say unknown わかりません
+@say ok      わかりました
+@segment
+
+w 猫       N     cat
+w 犬       N     dog
+w 魚       N     fish
+w 水       N     water
+w りんご   N     apple
+w 女の子   N     girl
+
+w 黒い     ADJ   black
+w 赤い     ADJ   red
+w 大きい   ADJ   big
+w 小さい   ADJ   small
+
+w 私       PRON  i      1,s
+
+w 食べる   V     eat    pres
+w 食べます V     eat    pres,polite
+w 飲む     V     drink  pres
+w 見る     V     see    pres
+w 寝る     V     sleep  pres
+
+w は       TOP
+w が       NOM
+w を       ACC
+w か       Q     ask
+w ？       Q     ask
+
+r NP   = mod:ADJ* N!
+r NP   = PRON!
+r SUBJ = NP! TOP
+r SUBJ = NP! NOM
+r OBJ  = NP! ACC
+# oggetto prima del soggetto, o soggetto prima dell'oggetto: le regole non hanno ordine
+r S    = subj:SUBJ? obj:OBJ? V! q:Q*
+r S    = obj:OBJ subj:SUBJ V! q:Q*
+
+t 黒い猫が魚を食べる。 => eat[pres](subj: cat(mod: black), obj: fish)
+t 魚を私は食べますか => eat[pres,polite](obj: fish, subj: i[1,s], q: ask)

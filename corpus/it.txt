@@ -1,0 +1,21 @@
+# Piccolo corpus italiano per far girare il circuito.
+il gatto dorme
+il cane beve l'acqua
+la bambina vede il gatto nero
+il topo mangia il formaggio
+la bambina vede un topo piccolo
+il cane grande non mangia il formaggio
+il gatto dorme sul letto
+la bambina dorme sul letto grande
+il cane corre
+il topo corre e il gatto dorme
+la mamma vede la bambina
+la mamma mangia una mela e beve l'acqua
+io mangio il pane
+tu mangi il pane?
+il gatto mangia sempre il pesce
+il cane non dorme mai
+la bambina legge un libro
+il libro rosso è grande
+il gatto è nero
+lei beve il latte

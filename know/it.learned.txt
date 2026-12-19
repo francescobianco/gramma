@@ -1,0 +1,109 @@
+#gramma v11
+# Learned through the circuit. Each block says who answered and for which sentence.
+# A '?' after the line type marks what nobody confirmed yet.
+@lang it
+
+@origin pump il topo mangia il formaggio
+w topo N mouse m,s
+
+@origin pump il topo mangia il formaggio
+w formaggio N cheese m,s
+
+@origin pump la mamma vede la bambina
+w mamma N mother f,s
+
+@origin pump io mangio il pane
+w pane N bread m,s
+
+@origin pump tu mangi il pane?
+w mangi V eat pres,2,s
+
+@origin pump lei beve il latte
+w latte N milk m,s
+
+@origin pump il cane corre
+w corre V run pres,3,s
+
+@origin pump il topo corre e il gatto dorme
+r S = S! CONJ and:S
+
+@origin pump il gatto dorme sul letto
+w letto N bed m,s
+
+@origin pump il gatto dorme sul letto
+w sul PREPDET on def,m,s
+
+@origin pump il gatto dorme sul letto
+r PP = prep:PREPDET mod:ADJ* N! mod:ADJ*
+
+@origin pump il gatto dorme sul letto
+r S = S! at:PP
+
+@origin pump il gatto mangia sempre il pesce
+w sempre ADV always
+
+@origin pump il gatto mangia sempre il pesce
+r S = subj:NP? neg:NEG? obj:CL? V! adv:ADV obj:NP? q:Q?
+
+@origin pump il cane non dorme mai
+w mai ADV never
+
+@origin pump la bambina legge un libro
+w legge V read pres,3,s
+
+@origin pump la bambina legge un libro
+w libro N book m,s
+
+@origin pump il libro rosso è grande
+w rosso ADJ red m,s
+
+@origin pump il libro rosso è grande
+w è COP be pres,3,s
+
+@origin pump il libro rosso è grande
+r S = subj:NP neg:NEG? COP ADJ!
+
+@origin pump il topo mangia il formaggio
+t il topo mangia il formaggio => eat[pres,3,s](subj: mouse[m,s](det: the[def,m,s]), obj: cheese[m,s](det: the[def,m,s]))
+
+@origin pump la mamma vede la bambina
+t la mamma vede la bambina => see[pres,3,s](subj: mother[f,s](det: the[def,f,s]), obj: girl[f,s](det: the[def,f,s]))
+
+@origin pump io mangio il pane
+t io mangio il pane => eat[pres,1,s](subj: i[1,s], obj: bread[m,s](det: the[def,m,s]))
+
+@origin pump tu mangi il pane?
+t tu mangi il pane? => eat[pres,2,s](subj: you[2,s], obj: bread[m,s](det: the[def,m,s]), q: ask)
+
+@origin pump lei beve il latte
+t lei beve il latte => drink[pres,3,s](subj: she[3,f,s], obj: milk[m,s](det: the[def,m,s]))
+
+@origin pump il cane corre
+t il cane corre => run[pres,3,s](subj: dog[m,s](det: the[def,m,s]))
+
+@origin pump il topo corre e il gatto dorme
+t il topo corre e il gatto dorme => run[pres,3,s](subj: mouse[m,s](det: the[def,m,s]), and: sleep[pres,3,s](subj: cat[m,s](det: the[def,m,s])))
+
+@origin pump la mamma mangia una mela e beve l'acqua
+t la mamma mangia una mela e beve l'acqua => eat[pres,3,s](subj: mother[f,s](det: the[def,f,s]), obj: apple[f,s](det: a[indef,f,s]), and: drink[pres,3,s](obj: water[f,s](det: the[def,s])))
+
+@origin pump il gatto dorme sul letto
+t il gatto dorme sul letto => sleep[pres,3,s](subj: cat[m,s](det: the[def,m,s]), at: bed[m,s](prep: on[def,m,s]))
+
+@origin pump la bambina dorme sul letto grande
+t la bambina dorme sul letto grande => sleep[pres,3,s](subj: girl[f,s](det: the[def,f,s]), at: bed[m,s](prep: on[def,m,s], mod: big[s]))
+
+@origin pump il gatto mangia sempre il pesce
+t il gatto mangia sempre il pesce => eat[pres,3,s](subj: cat[m,s](det: the[def,m,s]), adv: always, obj: fish[m,s](det: the[def,m,s]))
+
+@origin pump il cane non dorme mai
+t il cane non dorme mai => sleep[pres,3,s](subj: dog[m,s](det: the[def,m,s]), neg: not, adv: never)
+
+@origin pump la bambina legge un libro
+t la bambina legge un libro => read[pres,3,s](subj: girl[f,s](det: the[def,f,s]), obj: book[m,s](det: a[indef,m,s]))
+
+@origin pump il libro rosso è grande
+t il libro rosso è grande => big[s](subj: book[m,s](det: the[def,m,s], mod: red[m,s]))
+
+@origin pump il gatto è nero
+t il gatto è nero => black[m,s](subj: cat[m,s](det: the[def,m,s]))
